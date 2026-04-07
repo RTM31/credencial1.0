@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Credencial Digital Profesional</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #000428 0%, #004e92 25%, #001a4d 50%, #0a0e27 75%, #0f1a35 100%);
+            background-attachment: fixed;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Fondo épico con múltiples efectos neón */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(ellipse 1200px 800px at 5% 15%, rgba(0, 255, 255, 0.12) 0%, transparent 50%),
+                radial-gradient(ellipse 1000px 1200px at 95% 85%, rgba(255, 107, 53, 0.12) 0%, transparent 50%),
+                radial-gradient(ellipse 800px 900px at 50% 50%, rgba(255, 193, 7, 0.08) 0%, transparent 60%),
+                radial-gradient(ellipse 600px 700px at 20% 70%, rgba(0, 255, 255, 0.08) 0%, transparent 50%),
+                radial-gradient(ellipse 700px 600px at 80% 30%, rgba(255, 107, 53, 0.08) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: -2;
+            animation: backflow 20s ease-in-out infinite;
+        }
+
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(0deg, transparent 24%, rgba(0, 255, 255, 0.008) 25%, rgba(0, 255, 255, 0.008) 26%, transparent 27%, transparent 74%, rgba(0, 255, 255, 0.008) 75%, rgba(0, 255, 255, 0.008) 76%, transparent 77%, transparent),
+                linear-gradient(90deg, transparent 24%, rgba(0, 255, 255, 0.008) 25%, rgba(0, 255, 255, 0.008) 26%, transparent 27%, transparent 74%, rgba(0, 255, 255, 0.008) 75%, rgba(0, 255, 255, 0.008) 76%, transparent 77%, transparent);
+            background-size: 80px 80px;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        @keyframes backflow {
+            0%, 100% {
+                background-position: 0 0;
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.8;
+            }
+        }
+
+        /* Contenedor principal */
+        .wrapper {
+            width: 100%;
+            max-width: 1000px;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* CREDENCIAL CARD - HORIZONTAL */
+        .credential {
+            background: linear-gradient(135deg, rgba(0, 26, 77, 0.95) 0%, rgba(15, 48, 96, 0.95) 50%, rgba(0, 26, 77, 0.95) 100%);
+            border-radius: 30px;
+            padding: 0;
+            border: 2px solid rgba(0, 255, 255, 0.35);
+            box-shadow: 0 30px 80px rgba(0, 255, 255, 0.2), 0 0 60px rgba(255, 107, 53, 0.1), inset 0 0 80px rgba(0, 255, 255, 0.04);
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(15px);
+            display: grid;
+            grid-template-columns: 350px 1fr;
+            gap: 0;
+        }
+
+        /* Efecto de borde brillante animado */
+        .credential::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #00ffff, #ffc107, #ff6b35, #00ffff, transparent);
+            opacity: 0;
+            animation: neon-glow 4s ease-in-out infinite;
+            z-index: 1;
+        }
+
+        @keyframes neon-glow {
+            0%, 100% { opacity: 0; transform: translateX(-100%); }
+            50% { opacity: 1; transform: translateX(100%); }
+        }
+
+        /* Efecto corner glow */
+        .credential::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(0, 255, 255, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            animation: float-corner 8s ease-in-out infinite;
+        }
+
+        @keyframes float-corner {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(-30px, 30px); }
+        }
+
+        /* LADO IZQUIERDO - FOTO Y DATOS PERSONALES */
+        .left-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2.5rem 2rem;
+            background: linear-gradient(135deg, rgba(0, 26, 77, 0.5) 0%, rgba(15, 48, 96, 0.3) 100%);
+            border-right: 2px solid rgba(0, 255, 255, 0.15);
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Header de la credencial con logo */
+        .credential-header {
+            text-align: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 2px solid rgba(0, 255, 255, 0.2);
+            width: 100%;
+        }
+
+        .logo-icon {
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: linear-gradient(135deg, rgba(0, 255, 255, 0.2), rgba(255, 107, 53, 0.1));
+            border: 3px solid #00ffff;
+            box-shadow: 0 0 25px rgba(0, 255, 255, 0.4), inset 0 0 15px rgba(0, 255, 255, 0.05);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .logo-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+
+        .logo-icon::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            border-radius: 50%;
+            background: linear-gradient(135deg, rgba(0, 255, 255, 0.1), rgba(255, 107, 53, 0.05));
+            pointer-events: none;
+        }
+
+        .company-name {
+            font-size: 1.1rem;
+            font-weight: 800;
+            color: #ffffff;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 0.3rem;
+        }
+
+        .company-detail {
+            font-size: 0.8rem;
+            color: #00ffff;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        /* Foto de perfil */
+        .profile-photo {
+            width: 200px;
+            height: 200px;
+            margin: 0 auto 1.5rem;
+            border-radius: 25px;
+            background: linear-gradient(135deg, rgba(0, 255, 255, 0.15), rgba(255, 107, 53, 0.08));
+            border: 3px solid #00ffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            box-shadow: 0 0 35px rgba(0, 255, 255, 0.45), inset 0 0 20px rgba(0, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .profile-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 22px;
+        }
+
+        .profile-photo::after {
+            content: '';
+            position: absolute;
+            top: -3px;
+            left: -3px;
+            right: -3px;
+            bottom: -3px;
+            border-radius: 25px;
+            background: linear-gradient(135deg, #00ffff, #ffc107, #ff6b35);
+            opacity: 0.25;
+            z-index: -1;
+            filter: blur(10px);
+            animation: pulse-glow 3s ease-in-out infinite;
+        }
+
+        @keyframes pulse-glow {
+            0%, 100% { opacity: 0.15; }
+            50% { opacity: 0.35; }
+        }
+
+        /* LADO DERECHO - INFORMACIÓN */
+        .right-section {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 2.5rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Información personal */
+        .credential-body {
+            text-align: left;
+            margin-bottom: 1.5rem;
+        }
+
+        .job-title {
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: #ffffff;
+            margin-bottom: 0.3rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .job-specialty {
+            font-size: 0.85rem;
+            color: #ffc107;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 700;
+            margin-bottom: 1.2rem;
+        }
+
+        /* Datos personales */
+        .credential-info {
+            background: rgba(0, 255, 255, 0.06);
+            border-left: 3px solid #ff6b35;
+            padding: 1.2rem;
+            border-radius: 8px;
+            margin-bottom: 1.2rem;
+            text-align: left;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid rgba(0, 255, 255, 0.08);
+            font-size: 0.8rem;
+        }
+
+        .info-row:last-child {
+            border-bottom: none;
+        }
+
+        .info-label {
+            color: #00ffff;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+        }
+
+        .info-value {
+            color: #ffffff;
+            font-weight: 600;
+            text-align: right;
+        }
+
+        /* Ubicación */
+        .location-container {
+            text-align: left;
+            padding: 1rem;
+            margin: 0;
+            border-top: 2px solid rgba(0, 255, 255, 0.15);
+            border-bottom: none;
+        }
+
+        .location-icon {
+            font-size: 1.2rem;
+            margin-right: 0.5rem;
+            display: inline-block;
+        }
+
+        .location-title {
+            font-size: 0.75rem;
+            color: #00ffff;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-weight: 700;
+            margin-bottom: 0.4rem;
+            display: block;
+        }
+
+        .location-text {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #ffc107;
+            line-height: 1.4;
+            background: rgba(0, 255, 255, 0.04);
+            padding: 0.6rem;
+            border-radius: 6px;
+            border: 1px solid rgba(0, 255, 255, 0.15);
+            margin: 0.3rem 0;
+        }
+
+        .location-link {
+            display: inline-block;
+            margin-top: 0.6rem;
+            padding: 0.4rem 0.8rem;
+            background: rgba(255, 107, 53, 0.12);
+            border: 1px solid #ff6b35;
+            border-radius: 5px;
+            color: #ff6b35;
+            text-decoration: none;
+            font-size: 0.7rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .location-link:hover {
+            background: rgba(255, 107, 53, 0.2);
+            box-shadow: 0 0 12px rgba(255, 107, 53, 0.25);
+        }
+
+        /* Footer de credencial */
+        .credential-footer {
+            text-align: center;
+            padding-top: 0.8rem;
+            font-size: 0.65rem;
+            color: #708090;
+            letter-spacing: 0.8px;
+        }
+
+        /* Botones de acción */
+        .action-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .btn {
+            padding: 0.8rem 1.8rem;
+            border: none;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-download {
+            background: linear-gradient(135deg, #00ffff, #00d9ff);
+            color: #0a0e27;
+            border: 2px solid #00ffff;
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.3);
+        }
+
+        .btn-download:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(0, 255, 255, 0.5);
+        }
+
+        .btn-print {
+            background: linear-gradient(135deg, #ffc107, #ff6b35);
+            color: #0a0e27;
+            border: 2px solid #ff6b35;
+            box-shadow: 0 0 20px rgba(255, 107, 53, 0.3);
+        }
+
+        .btn-print:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(255, 107, 53, 0.5);
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .credential {
+                grid-template-columns: 1fr;
+                border-radius: 25px;
+            }
+
+            .left-section {
+                border-right: none;
+                border-bottom: 2px solid rgba(0, 255, 255, 0.15);
+                padding: 2rem 1.5rem;
+            }
+
+            .right-section {
+                padding: 1.5rem;
+            }
+
+            .job-title {
+                font-size: 1.4rem;
+            }
+
+            .profile-photo {
+                width: 160px;
+                height: 160px;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+                gap: 0.8rem;
+            }
+
+            .btn {
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .wrapper {
+                max-width: 100%;
+            }
+
+            .credential {
+                border-radius: 20px;
+            }
+
+            .left-section,
+            .right-section {
+                padding: 1.5rem 1rem;
+            }
+
+            .job-title {
+                font-size: 1.2rem;
+            }
+
+            .profile-photo {
+                width: 140px;
+                height: 140px;
+            }
+
+            .logo-icon {
+                width: 70px;
+                height: 70px;
+            }
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+
+            .action-buttons {
+                display: none;
+            }
+
+            .credential {
+                box-shadow: none;
+                border: 1px solid #ddd;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="wrapper">
+        <!-- CREDENCIAL DIGITAL HORIZONTAL -->
+        <div class="credential">
+            <!-- LADO IZQUIERDO -->
+            <div class="left-section">
+                <!-- Header con logo y nombre de empresa -->
+                <div class="credential-header">
+                    <div class="logo-icon">
+                        <img src="img/LOGO.jpg
+                        "text="LOGO" alt="Logo Empresa">
+                    </div>
+                    <div class="company-name">PAGODA</div>
+                    <div class="company-detail">SERVICIOS ELECTRICOS Y CONSTRUCTORA</div>
+                </div>
+
+                <!-- Foto de perfil -->
+                <div class="profile-photo">
+                    <img src="img/alejandro.jpg"text="FOTO+PERFIL" alt="Foto de Perfil">
+                </div>
+            </div>
+
+            <!-- LADO DERECHO -->
+            <div class="right-section">
+                <!-- Información principal -->
+                <div class="credential-body">
+                    <div class="job-title">PASANTE</div>
+                    <div class="job-specialty">ELECTRICO</div>
+                </div>
+
+         <!-- Datos personales -->
+            <div class="credential-info">
+                <div class="info-row">
+                    <span class="info-label">NOMBRE</span>
+                    <span class="info-value">JORGE ALEJANDRO VELASCO BUTRON</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">EDAD</span>
+                    <span class="info-value">21 AÑOS</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">C.I</span>
+                    <span class="info-value">8344769</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">TELEFONO</span>
+                    <span class="info-value">65647199</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">CARRERA</span>
+                    <span class="info-value">ING. SISTEMAS ELECTRONICOS</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">LICENCIA DE CONDUCIR</span>
+                    <span class="info-value">NO TIENE
+                </span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">ESTADO</span>
+                    <span class="info-value">SOLTERO</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">TIPO DE SANGRE</span>
+                    <span class="info-value">ORH+</span>
+                </div>
+                
+            </div>
+
+                <!-- Ubicación -->
+                <div class="location-container">
+                    <span class="location-icon">📍</span>
+                    <span class="location-title">Ubicación</span>
+                    <div class="location-text">
+                        El Alto, Ciudad Satélite<br>
+                        Alfredo Sanjinés y Avenida del Policía<br>
+                        Edificio Alamos - La Paz, Bolivia
+                    </div>
+                    <a href="https://www.bing.com/maps/default.aspx?v=2&pc=FACEBK&mid=8100&where1=El%20Alto%2C%20Ciudad%20Sat%C3%A9lite%2C%20entre%20la%20calle%20Alfredo%20Sanjin%C3%A9s%20y%20la%20Avenida%20del%20Polic%C3%ADa%2C%20planta%20baja%20del%20edificio%20Cinebol.%2C%20La%20Paz%2C%20Bolivia%2C%200000&FORM=FBKPL1&mkt=es-MX" target="_blank" class="location-link">Ver en Mapa</a>
+                </div>
+
+                <!-- Footer de credencial -->
+                <div class="credential-footer">
+                    Válido: 3 MESES 
+                </div>
+            </div>
+        </div>
+
+        
+    </div>
+</body>
+</html>
